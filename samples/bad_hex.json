@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {
+      "target": "0xnothex",
+      "selector": "0x12345678",
+      "arguments": [],
+      "attributes": []
+    }
+  ],
+  "variables": [],
+  "payments": []
+}

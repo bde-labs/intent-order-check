@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+if find . -type d -name __pycache__ -print -quit | grep -q .; then
+  echo 'unexpected __pycache__ directory' >&2
+  exit 1
+fi
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+for item in clean:0 dutch_auction:0 true_cycle:1 bad_addresses:1 bad_framing:1 bad_hex:2; do
+  sample=${item%:*}
+  expected=${item#*:}
+  actual=0
+  python3 -B -m intent_order_check "samples/$sample.json" || actual=$?
+  if [ "$actual" -ne "$expected" ]; then
+    echo "unexpected exit code for $sample: $actual" >&2
+    exit 1
+  fi
+done
